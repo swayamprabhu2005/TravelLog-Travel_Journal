@@ -1,0 +1,51 @@
+require("dotenv").config();
+require("./db");
+
+const express = require("express");
+const cors = require("cors");
+const http = require("http");
+const path = require("path");
+const { Server } = require("socket.io");
+
+const userRoutes = require("./routes/user.routes");
+const blogRoutes = require("./routes/blog.routes");
+const journalRoutes = require("./routes/journalRoutes");
+const chatSocket = require("./socket/chat.socket");
+
+const app = express();
+const server = http.createServer(app);
+
+/* ---------------- SOCKET.IO SETUP ---------------- */
+const io = new Server(server, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  }
+});
+
+/* ---------------- MIDDLEWARE ---------------- */
+app.use(cors());
+app.use(express.json());
+
+/* ---------------- API ROUTES ---------------- */
+app.use("/api/users", userRoutes);
+app.use("/api/blogs", blogRoutes);
+app.use("/api/journals", journalRoutes);
+
+/* ---------------- SOCKET HANDLERS ---------------- */
+chatSocket(io);
+
+
+app.use(express.static(path.join(__dirname, "../Frontend")));
+
+/* Default route */
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../Frontend/index.html"));
+});
+
+/* ---------------- START SERVER ---------------- */
+const PORT = process.env.PORT || 5000;
+
+server.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

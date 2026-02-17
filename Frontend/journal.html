@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Travel Journal</title>
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+
+<h1>Create Travel Journal</h1>
+
+<form id="journalForm">
+  <input type="text" placeholder="Trip Title" id="title" required />
+  <input type="date" id="date" required />
+
+  <textarea placeholder="Narrative / Experience" id="narrative"></textarea>
+  <textarea placeholder="Transportation Tips" id="transport"></textarea>
+  <textarea placeholder="Restaurants & Food" id="restaurants"></textarea>
+  <textarea placeholder="Budgeting Advice" id="budget"></textarea>
+  <textarea placeholder="Packing Checklist" id="packing"></textarea>
+  <textarea placeholder="Safety Tips" id="safety"></textarea>
+  <textarea placeholder="Customs & Language Tips" id="customs"></textarea>
+
+  <input type="text" placeholder="Image URLs (comma separated)" id="media" />
+
+  <button type="submit">Save Journal</button>
+</form>
+
+<script type="module" src="js/journal.js"></script>
+</body>
+</html>

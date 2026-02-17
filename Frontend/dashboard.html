@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard | TravelLog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/index.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+  </head>
+  <body>
+    <!-- NAVBAR (same as homepage) -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <span class="gradient-logo">TRAVELLOG</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="community.html">Community Chat</a></li>
+        </ul>
+
+        <a href="#" class="login-btn">Profile</a>
+      </nav>
+    </header>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard">
+      <!-- LEFT PANEL (40%) -->
+      <section class="profile-panel">
+        <div class="profile-card">
+          <div class="profile-avatar">S</div>
+
+          <h2 class="profile-name">Swayam</h2>
+          <p class="profile-email">swayam@example.com</p>
+
+          <div class="profile-fields">
+            <p><strong>Bio:</strong> Travel enthusiast & storyteller 🌍</p>
+            <p><strong>Location:</strong> India</p>
+            <p><strong>Joined:</strong> Dec 2025</p>
+          </div>
+
+          <button class="edit-profile-btn">Edit Profile</button>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL (60%) -->
+      <section class="main-panel">
+        <div class="actions">
+          <button class="create-blog-btn">➕ Create Travel Blog</button>
+        </div>
+
+        <!-- CONTRIBUTIONS -->
+        <div class="contributions">
+          <div class="contrib-header">
+            <h3>🗓 Travel Blog Contributions</h3>
+            <span class="contrib-range">Last 90 days</span>
+          </div>
+
+          <div class="month-labels">
+            <span>Sep</span>
+            <span>Oct</span>
+            <span>Nov</span>
+          </div>
+
+          <div class="contribution-grid" id="contributionGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- AUTH -->
+    <script type="module" src="./js/auth.js"></script>
+    <script src="./js/dashboard.js"></script>
+  </body>
+</html>

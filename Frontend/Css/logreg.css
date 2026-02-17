@@ -1,0 +1,187 @@
+/* ===================== VARIABLES ===================== */
+:root {
+  --brand-700: #38bdf8;     /* Cyan */
+  --brand-500: #22c55e;     /* Green */
+  --brand-gradient: linear-gradient(90deg, #38bdf8, #22c55e);
+
+  --bg-overlay: rgba(15, 23, 42, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.18);
+
+  --text-light: #e5e7eb;
+  --text-muted: #94a3b8;
+}
+
+/* ===================== RESET + LAYOUT ===================== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+/* ===================== PAGE BACKGROUND (NO IMAGES) ===================== */
+.login-bg,
+.register-bg {
+  background:
+    radial-gradient(
+      900px circle at 20% 20%,
+      rgba(56, 189, 248, 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px circle at 80% 80%,
+      rgba(34, 197, 94, 0.22),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #020617, #0f172a);
+}
+
+/* ===================== FORM CONTAINER ===================== */
+.form-container {
+  background: var(--bg-overlay);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  padding: 42px 36px;
+  border-radius: 20px;
+  width: 360px;
+  border: 1px solid var(--border-glass);
+  text-align: center;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.form-container:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* ===================== TITLES ===================== */
+.form-container h2 {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 24px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ===================== LABELS + INPUTS ===================== */
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: var(--brand-700);
+  text-align: left;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(2, 6, 23, 0.75);
+  color: var(--text-light);
+  outline: none;
+
+  transition: border 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus {
+  border-color: #38bdf8;
+  background: rgba(2, 6, 23, 0.9);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+/* ===================== CHECKBOX ===================== */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.checkbox-container input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.checkbox-container label {
+  margin: 0;
+  font-weight: normal;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+/* ===================== BUTTON ===================== */
+.btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: none;
+
+  background: var(--brand-gradient);
+  color: #020617;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+}
+
+/* ===================== LINKS & DIVIDERS ===================== */
+hr {
+  border: none;
+  height: 1px;
+  background: rgba(255,255,255,0.18);
+  margin: 22px 0;
+}
+
+a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #22c55e;
+  text-decoration: underline;
+}
+
+.forgot-password {
+  display: block;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--text-light);
+}

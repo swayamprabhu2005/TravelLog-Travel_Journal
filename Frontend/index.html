@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelLog</title>
+    <!-- Mapbox CSS -->
+    <link
+      href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <span class="gradient-logo">TRAVELLOG</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="community.html">Community Chat</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+
+        <a href="login.html" class="login-btn">Login</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Document Your Journey.<br />Relive Every Mile.</h1>
+        <p>
+          Create travel journals with stories, photos, and locations. Explore
+          journeys from travelers around the world.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="explore.html" class="btn-primary">Explore Journals</a>
+          <a href="login.html" class="btn-secondary">Start Your Journal</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP PREVIEW SECTION -->
+    <section class="map-preview">
+      <h2>🌍 Journeys Across the World</h2>
+      <p>Explore travel stories pinned across the globe</p>
+
+      <div id="map"></div>
+    </section>
+
+    <!-- FEATURED JOURNALS -->
+    <section class="featured">
+      <h2>⭐ Featured Travel Journals</h2>
+
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3>Trip to Goa</h3>
+            <p>Sunsets, beaches, and unforgettable memories.</p>
+            <span class="rating">⭐⭐⭐⭐⭐</span>
+          </div>
+        </div>
+
+        <div class="journal-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3>Himachal Backpacking</h3>
+            <p>Mountains, snow, and peaceful villages.</p>
+            <span class="rating">⭐⭐⭐⭐⭐</span>
+          </div>
+        </div>
+
+        <div class="journal-card">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3>Paris Diaries</h3>
+            <p>Cafés, culture, and evening walks.</p>
+            <span class="rating">⭐⭐⭐⭐</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="./js/auth.js"></script>
+  </body>
+</html>

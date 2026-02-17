@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>TravelLog Community</title>
+    <link rel="stylesheet" href="./css/community.css" />
+  </head>
+  <body>
+    <h2>🌍 TravelLog Community Chat</h2>
+
+    <!-- ROOM VIEW -->
+    <div id="roomView">
+      <button onclick="createRoom()">➕ Create Room</button>
+
+      <div class="room-list">
+        <h4>Available Rooms</h4>
+        <ul id="roomList"></ul>
+      </div>
+    </div>
+
+    <!-- CHAT VIEW -->
+    <div id="chatView" style="display: none">
+      <button class="back-btn" onclick="exitRoom()">← Back</button>
+
+      <div id="messages"></div>
+
+      <div class="input-bar">
+        <input id="messageInput" placeholder="Type message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script type="module" src="./js/community.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  padding: 40px;
+}
+
+form {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+textarea, input {
+  padding: 10px;
+  font-size: 14px;
+}
+
+button {
+  padding: 12px;
+  background: #d81b60;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
