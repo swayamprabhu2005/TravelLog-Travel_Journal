@@ -8,7 +8,7 @@ const path = require("path");
 const { Server } = require("socket.io");
 
 const userRoutes = require("./routes/user.routes");
-const blogRoutes = require("./routes/blog.routes");
+const imageRoutes = require("./routes/imageRoutes");
 const journalRoutes = require("./routes/journalRoutes");
 const chatSocket = require("./socket/chat.socket");
 
@@ -19,7 +19,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
     origin: "*",
-    methods: ["GET", "POST"]
+    methods: ["GET", "POST", "PUT", "DELETE"]
   }
 });
 
@@ -29,7 +29,7 @@ app.use(express.json());
 
 /* ---------------- API ROUTES ---------------- */
 app.use("/api/users", userRoutes);
-app.use("/api/blogs", blogRoutes);
+app.use("/images", imageRoutes);
 app.use("/api/journals", journalRoutes);
 
 /* ---------------- SOCKET HANDLERS ---------------- */

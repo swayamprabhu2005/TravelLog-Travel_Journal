@@ -1,8 +1,9 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 /* ===================== SUPABASE ===================== */
 const SUPABASE_URL = "https://fcsluskaefealubitbeq.supabase.co";
-const SUPABASE_ANON_KEY ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjc2x1c2thZWZlYWx1Yml0YmVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyMjQ5NzUsImV4cCI6MjA4MTgwMDk3NX0.k9EWx5naoOqPlMzvUfFf6dqu31HFLa0xOnj79TZJJdA";
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjc2x1c2thZWZlYWx1Yml0YmVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyMjQ5NzUsImV4cCI6MjA4MTgwMDk3NX0.k9EWx5naoOqPlMzvUfFf6dqu31HFLa0xOnj79TZJJdA";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let isLoggedIn = false;
@@ -163,7 +164,19 @@ function createAvatarHtml(user, size = 34) {
 function applyNavState(user) {
   const loginBtnEl = document.querySelector(".login-btn");
   if (!loginBtnEl) return;
+  const navLinks = document.querySelectorAll(".nav-links a");
 
+  navLinks.forEach((link) => {
+    if (!link.dataset.guardAttached) {
+      link.addEventListener("click", (e) => {
+        if (!user) {
+          e.preventDefault();
+          window.location.href = "login.html";
+        }
+      });
+      link.dataset.guardAttached = "true";
+    }
+  });
   const newBtn = loginBtnEl.cloneNode(false);
   newBtn.className = loginBtnEl.className;
   loginBtnEl.parentNode.replaceChild(newBtn, loginBtnEl);
@@ -217,10 +230,12 @@ function applyNavState(user) {
     });
 
     // LOGOUT
-    dropdown.querySelector(".logout-btn").addEventListener("click", async () => {
-      await supabase.auth.signOut();
-      window.location.href = "index.html";
-    });
+    dropdown
+      .querySelector(".logout-btn")
+      .addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.href = "index.html";
+      });
 
     // CLOSE DROPDOWN ON OUTSIDE CLICK
     document.addEventListener("click", (e) => {

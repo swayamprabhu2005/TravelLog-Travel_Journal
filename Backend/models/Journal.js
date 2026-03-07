@@ -1,7 +1,13 @@
 import mongoose from "mongoose";
 
 const JournalSchema = new mongoose.Schema({
+
   userId: {
+    type: String,
+    required: true
+  },
+
+  email: {
     type: String,
     required: true
   },
@@ -18,7 +24,19 @@ const JournalSchema = new mongoose.Schema({
   safetyTips: String,
   customsLanguage: String,
 
-  media: [String], // image URLs (for now)
+  images: [
+    {
+      fileId: String,
+      filename: String
+    }
+  ],
+
+  location: {
+    coordinates: {
+      lat: Number,
+      lng: Number
+    }
+  }
 
 }, { timestamps: true });
 

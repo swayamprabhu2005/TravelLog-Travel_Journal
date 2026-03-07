@@ -1,31 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Create Travel Journal</title>
-  <link rel="stylesheet" href="css/journal.css">
+<meta charset="UTF-8">
+<title>Create Travel Journal</title>
+
+<link rel="stylesheet" href="css/journal.css">
+
+<link href="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.css" rel="stylesheet">
+
 </head>
+
 <body>
 
-<h1>Create Travel Journal</h1>
+<div class="container">
+
+<h1>✈️ Create Travel Journal</h1>
 
 <form id="journalForm">
-  <input type="text" placeholder="Trip Title" id="title" required />
-  <input type="date" id="date" required />
 
-  <textarea placeholder="Narrative / Experience" id="narrative"></textarea>
-  <textarea placeholder="Transportation Tips" id="transport"></textarea>
-  <textarea placeholder="Restaurants & Food" id="restaurants"></textarea>
-  <textarea placeholder="Budgeting Advice" id="budget"></textarea>
-  <textarea placeholder="Packing Checklist" id="packing"></textarea>
-  <textarea placeholder="Safety Tips" id="safety"></textarea>
-  <textarea placeholder="Customs & Language Tips" id="customs"></textarea>
+<div class="grid">
 
-  <input type="text" placeholder="Image URLs (comma separated)" id="media" />
+<input type="text" id="title" placeholder="Trip Title" required>
+<input type="date" id="date" required>
 
-  <button type="submit">Save Journal</button>
+</div>
+
+<textarea id="narrative" placeholder="Narrative"></textarea>
+
+<div class="grid">
+
+<textarea id="transport" placeholder="Transportation Tips"></textarea>
+<textarea id="restaurants" placeholder="Restaurants"></textarea>
+<textarea id="budget" placeholder="Budget"></textarea>
+<textarea id="packing" placeholder="Packing"></textarea>
+<textarea id="safety" placeholder="Safety"></textarea>
+<textarea id="customs" placeholder="Customs"></textarea>
+
+</div>
+
+<h3>Upload Images</h3>
+
+<input type="file" id="images" multiple accept="image/*">
+
+<h3>Pick Location</h3>
+
+<div id="map"></div>
+
+<input type="hidden" id="lat">
+<input type="hidden" id="lng">
+
+<button type="submit">Save Journal</button>
+
 </form>
 
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.js"></script>
+
 <script type="module" src="js/journal.js"></script>
+
 </body>
 </html>
