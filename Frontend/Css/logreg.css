@@ -1,187 +1,305 @@
-/* ===================== VARIABLES ===================== */
+/* ============================================================
+   logreg.css — TravelLog Login & Register Pages
+   Dark travel theme · Glassmorphism · Poppins
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
 :root {
-  --brand-700: #38bdf8;     /* Cyan */
-  --brand-500: #22c55e;     /* Green */
-  --brand-gradient: linear-gradient(90deg, #38bdf8, #22c55e);
-
-  --bg-overlay: rgba(15, 23, 42, 0.65);
-  --border-glass: rgba(255, 255, 255, 0.18);
-
-  --text-light: #e5e7eb;
-  --text-muted: #94a3b8;
+  --cyan:    #38bdf8;
+  --green:   #22c55e;
+  --darker:  #020617;
+  --glass:   rgba(255,255,255,0.06);
+  --border:  rgba(255,255,255,0.12);
+  --text:    #e2e8f0;
+  --muted:   #94a3b8;
+  --gradient: linear-gradient(135deg, #38bdf8, #22c55e);
+  --error:   #f87171;
 }
 
-/* ===================== RESET + LAYOUT ===================== */
+/* ── Full-screen background ────────────────────────────────── */
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 100vh;
-  margin: 0;
-  color: var(--text-light);
+  justify-content: center;
+  color: var(--text);
+  position: relative;
   overflow: hidden;
 }
 
-/* ===================== PAGE BACKGROUND (NO IMAGES) ===================== */
-.login-bg,
-.register-bg {
+.auth-bg {
   background:
-    radial-gradient(
-      900px circle at 20% 20%,
-      rgba(56, 189, 248, 0.25),
-      transparent 60%
-    ),
-    radial-gradient(
-      800px circle at 80% 80%,
-      rgba(34, 197, 94, 0.22),
-      transparent 55%
-    ),
-    linear-gradient(180deg, #020617, #0f172a);
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(56,189,248,0.20) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 80% 85%, rgba(34,197,94,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 60% 40%, rgba(99,102,241,0.10) 0%, transparent 55%),
+    linear-gradient(160deg, #020617 0%, #0f172a 100%);
 }
 
-/* ===================== FORM CONTAINER ===================== */
-.form-container {
-  background: var(--bg-overlay);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+/* Floating decorative orbs */
+.auth-bg::before, .auth-bg::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: orb-float 10s ease-in-out infinite alternate;
+}
 
-  padding: 42px 36px;
-  border-radius: 20px;
-  width: 360px;
-  border: 1px solid var(--border-glass);
+.auth-bg::before {
+  width: 450px; height: 450px;
+  background: rgba(56,189,248,0.08);
+  top: -150px; left: -100px;
+}
+
+.auth-bg::after {
+  width: 380px; height: 380px;
+  background: rgba(34,197,94,0.08);
+  bottom: -100px; right: -80px;
+  animation-delay: -5s;
+}
+
+@keyframes orb-float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(24px, 16px) scale(1.06); }
+}
+
+/* ── Back to Home Link ─────────────────────────────────────── */
+.back-home {
+  position: fixed;
+  top: 24px; left: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s;
+  z-index: 10;
+}
+
+.back-home:hover { color: var(--cyan); }
+
+/* ── Auth Card ─────────────────────────────────────────────── */
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(15, 23, 42, 0.70);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 38px;
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.55),
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+  position: relative;
+  z-index: 1;
+  animation: card-appear 0.5s ease;
+}
+
+@keyframes card-appear {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Auth Logo ─────────────────────────────────────────────── */
+.auth-logo {
   text-align: center;
-
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255,255,255,0.03);
-
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.form-container:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    0 26px 65px rgba(0, 0, 0, 0.65),
-    inset 0 0 0 1px rgba(255,255,255,0.06);
-}
-
-/* ===================== TITLES ===================== */
-.form-container h2 {
-  background: var(--brand-gradient);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+  background: var(--gradient);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-
-  margin-bottom: 24px;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
 }
 
-/* ===================== LABELS + INPUTS ===================== */
-label {
-  display: block;
-  margin: 12px 0 6px;
-  font-weight: 600;
-  color: var(--brand-700);
-  text-align: left;
+/* ── Headings ──────────────────────────────────────────────── */
+.auth-card h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+  color: var(--text);
 }
 
-input {
-  width: 100%;
-  padding: 12px 14px;
+.auth-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* ── Field Groups ──────────────────────────────────────────── */
+.field-group {
   margin-bottom: 18px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+/* Input with icon */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.input-wrap input {
+  width: 100%;
+  padding: 13px 14px 13px 44px;
+  background: rgba(2,6,23,0.70);
+  border: 1.5px solid var(--border);
   border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(2, 6, 23, 0.75);
-  color: var(--text-light);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
   outline: none;
-
-  transition: border 0.25s, box-shadow 0.25s, background 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
 }
 
-input::placeholder {
-  color: var(--text-muted);
+.input-wrap input::placeholder { color: var(--muted); }
+
+.input-wrap input:focus {
+  border-color: var(--cyan);
+  background: rgba(2,6,23,0.9);
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.22);
 }
 
-input:focus {
-  border-color: #38bdf8;
-  background: rgba(2, 6, 23, 0.9);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+/* ── Checkbox + Forgot row ─────────────────────────────────── */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
-/* ===================== CHECKBOX ===================== */
-.checkbox-container {
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover { color: var(--cyan); }
+
+/* ── Submit Button ─────────────────────────────────────────── */
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--gradient);
+  color: var(--darker);
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 22px rgba(56,189,248,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 12px 0 18px;
 }
 
-.checkbox-container input[type="checkbox"] {
-  width: auto;
-  margin: 0;
+.auth-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(34,197,94,0.45);
 }
 
-.checkbox-container label {
-  margin: 0;
-  font-weight: normal;
-  color: var(--text-light);
-  cursor: pointer;
+.auth-btn:active { transform: translateY(0); }
+
+.auth-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
-/* ===================== BUTTON ===================== */
-.btn {
-  width: 100%;
-  padding: 13px;
-  border-radius: 14px;
-  border: none;
-
-  background: var(--brand-gradient);
-  color: #020617;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-
-  transition: transform 0.2s ease, box-shadow 0.25s ease;
+/* ── Error Message ─────────────────────────────────────────── */
+.auth-error {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(248,113,113,0.12);
+  border: 1px solid rgba(248,113,113,0.3);
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+/* ── Divider ───────────────────────────────────────────────── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 18px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-/* ===================== LINKS & DIVIDERS ===================== */
-hr {
-  border: none;
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
   height: 1px;
-  background: rgba(255,255,255,0.18);
-  margin: 22px 0;
+  background: var(--border);
 }
 
-a {
-  color: #38bdf8;
-  text-decoration: none;
+/* ── Switch link ───────────────────────────────────────────── */
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--cyan);
   font-weight: 600;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
-a:hover {
-  color: #22c55e;
-  text-decoration: underline;
-}
+.auth-switch a:hover { color: var(--green); text-decoration: underline; }
 
-.forgot-password {
-  display: block;
-  margin: 10px 0;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-p {
-  margin: 10px 0;
-  font-size: 14px;
-  color: var(--text-light);
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-card { padding: 36px 22px; margin: 0 16px; }
+  .back-home { top: 16px; left: 16px; }
 }

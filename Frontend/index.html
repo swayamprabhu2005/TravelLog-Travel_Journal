@@ -3,92 +3,186 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TravelLog</title>
-    <!-- Mapbox CSS -->
-    <link
-      href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css"
-      rel="stylesheet"
-    />
+    <meta name="description" content="TravelLog – Document your journeys, share travel stories, and explore the world through interactive maps and journals." />
+    <title>TravelLog – Document Your Journey</title>
 
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Page CSS -->
     <link rel="stylesheet" href="./css/index.css" />
   </head>
   <body>
-    <!-- NAVBAR -->
+
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
     <header>
       <nav class="navbar">
         <div class="logo">
-          <span class="gradient-logo">TRAVELLOG</span>
+          <span class="gradient-logo">✈ TRAVELLOG</span>
         </div>
 
         <ul class="nav-links">
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="journal.html">Journal</a></li>
-          <li><a href="community.html">Community Chat</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contactus.html">Contact Us</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="#map-section">Explore</a></li>
         </ul>
 
         <a href="login.html" class="login-btn">Login</a>
       </nav>
     </header>
 
-    <!-- HERO -->
+    <!-- ═══════════════════ HERO ═══════════════════ -->
     <section class="hero">
       <div class="hero-content">
-        <h1>Document Your Journey.<br />Relive Every Mile.</h1>
+        <div class="hero-badge">🌍 Your World, Your Story</div>
+
+        <h1>
+          Document Your <span class="highlight">Journey.</span><br />
+          Relive Every Mile.
+        </h1>
         <p>
-          Create travel journals with stories, photos, and locations. Explore
-          journeys from travelers around the world.
+          Create rich travel journals with stories, photos, and interactive maps.
+          Explore journeys from travellers across the globe.
         </p>
 
         <div class="hero-buttons">
-          <a href="explore.html" class="btn-primary">Explore Journals</a>
-          <a href="login.html" class="btn-secondary">Start Your Journal</a>
+          <a href="journal.html" class="btn-primary">✍️ Start Journaling</a>
+          <a href="community.html" class="btn-secondary">🌐 Community</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">12K+</div>
+            <div class="stat-label">Journals</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">80+</div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Rating</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MAP PREVIEW SECTION -->
-    <section class="map-preview">
-      <h2>🌍 Journeys Across the World</h2>
-      <p>Explore travel stories pinned across the globe</p>
+    <!-- ═══════════════════ FEATURES STRIP ═══════════════════ -->
+    <div class="features-strip fade-in">
+      <div class="feature-chip"><span class="icon">🗺️</span> Interactive Maps</div>
+      <div class="feature-chip"><span class="icon">📸</span> Photo Journals</div>
+      <div class="feature-chip"><span class="icon">💬</span> Community Chat</div>
+      <div class="feature-chip"><span class="icon">📍</span> Path Tracking</div>
+      <div class="feature-chip"><span class="icon">🔒</span> Private & Secure</div>
+    </div>
 
-      <div id="map"></div>
+    <!-- ═══════════════════ MAP SECTION ═══════════════════ -->
+    <section class="map-preview fade-in" id="map-section">
+      <span class="section-label">Live Map</span>
+      <h2>🌍 Journeys Across the World</h2>
+      <p>Explore travel stories pinned across the globe — your next adventure starts here.</p>
+
+      <div class="map-card">
+        <div id="homeMap"></div>
+        <div class="map-card-footer">
+          <span class="dot"></span>
+          <span>Showing your current location · Powered by OpenStreetMap</span>
+        </div>
+      </div>
     </section>
 
-    <!-- FEATURED JOURNALS -->
-    <section class="featured">
+    <!-- ═══════════════════ FEATURED JOURNALS ═══════════════════ -->
+    <section class="featured fade-in">
+      <span class="section-label">Trending</span>
       <h2>⭐ Featured Travel Journals</h2>
+      <p class="subtitle">Hand-picked stories from our community of explorers.</p>
 
       <div class="journal-grid">
+
         <div class="journal-card">
-          <div class="card-image"></div>
+          <div class="card-image">
+            <div class="card-image-inner card-img-goa">
+              <span class="card-emoji">🏖️</span>
+            </div>
+            <span class="card-tag">BEACH</span>
+          </div>
           <div class="card-content">
             <h3>Trip to Goa</h3>
-            <p>Sunsets, beaches, and unforgettable memories.</p>
-            <span class="rating">⭐⭐⭐⭐⭐</span>
+            <p>Sunsets, beaches, seafood and unforgettable nights on the Arabian coast.</p>
+            <div class="card-meta">
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+              <span class="card-author">by @rahul</span>
+            </div>
           </div>
         </div>
 
         <div class="journal-card">
-          <div class="card-image"></div>
+          <div class="card-image">
+            <div class="card-image-inner card-img-himachal">
+              <span class="card-emoji">🏔️</span>
+            </div>
+            <span class="card-tag">MOUNTAINS</span>
+          </div>
           <div class="card-content">
             <h3>Himachal Backpacking</h3>
-            <p>Mountains, snow, and peaceful villages.</p>
-            <span class="rating">⭐⭐⭐⭐⭐</span>
+            <p>Mountains, snow, peaceful villages and the best chai you'll ever have.</p>
+            <div class="card-meta">
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+              <span class="card-author">by @priya</span>
+            </div>
           </div>
         </div>
 
         <div class="journal-card">
-          <div class="card-image"></div>
+          <div class="card-image">
+            <div class="card-image-inner card-img-paris">
+              <span class="card-emoji">🗼</span>
+            </div>
+            <span class="card-tag">EUROPE</span>
+          </div>
           <div class="card-content">
             <h3>Paris Diaries</h3>
-            <p>Cafés, culture, and evening walks.</p>
-            <span class="rating">⭐⭐⭐⭐</span>
+            <p>Cafés, culture, evening walks under the Eiffel — pure romance.</p>
+            <div class="card-meta">
+              <span class="rating">⭐⭐⭐⭐</span>
+              <span class="card-author">by @meera</span>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
+
+    <!-- ═══════════════════ CTA BANNER ═══════════════════ -->
+    <section class="cta-banner fade-in">
+      <h2>Ready to plot your next adventure?</h2>
+      <p>Create your free account and start journaling today.</p>
+      <a href="register.html" class="btn-primary">🚀 Get Started Free</a>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer>
+      <div class="footer-logo gradient-logo">✈ TRAVELLOG</div>
+      <p class="footer-copy">© 2026 TravelLog · Made with ❤️ for explorers</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Auth + Map init -->
     <script type="module" src="./js/auth.js"></script>
+    <script type="module">
+      import { initHomeMap } from './js/map.js';
+      document.addEventListener('DOMContentLoaded', () => {
+        initHomeMap();
+
+        // Scroll fade-in observer
+        const observer = new IntersectionObserver(
+          (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      });
+    </script>
   </body>
 </html>

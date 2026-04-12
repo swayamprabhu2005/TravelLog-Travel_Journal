@@ -38,7 +38,7 @@ let currentUser = null;
     .user-trigger:hover {
       transform: scale(1.05);
       box-shadow:
-        0 0 0 2px rgba(255,255,255,0.3),
+        0 0 0 2px rgba(56,189,248,0.4),
         0 8px 24px rgba(0,0,0,0.35);
     }
 
@@ -55,70 +55,98 @@ let currentUser = null;
       letter-spacing: 0.5px;
     }
 
+    /* ── Glassmorphism Dropdown ── */
     .user-dropdown {
       position: absolute;
       right: 0;
-      top: calc(100% + 10px);
-      background: #ffffff;
-      color: #333;
-      min-width: 220px;
-      padding: 12px;
-      border-radius: 12px;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+      top: calc(100% + 12px);
+      background: rgba(15,23,42,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56,189,248,0.2);
+      min-width: 230px;
+      padding: 14px;
+      border-radius: 16px;
+      box-shadow:
+        0 16px 48px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(255,255,255,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.06);
       z-index: 2000;
-      display: none;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    .user-dropdown.open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
 
     .dropdown-head {
       display: flex;
       gap: 12px;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 12px;
     }
 
     .dropdown-avatar {
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       color: white;
+      font-size: 18px;
+      flex-shrink: 0;
     }
 
     .dropdown-info .dropdown-name {
-      font-size: 0.95rem;
-      color: #d81b60;
+      font-size: 14px;
+      color: #e2e8f0;
       font-weight: 600;
     }
 
     .dropdown-info .dropdown-email {
-      font-size: 0.85rem;
-      color: #666;
-      margin-top: 4px;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 3px;
     }
 
     .dropdown-actions {
-      margin-top: 12px;
       display: flex;
-      justify-content: flex-end;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .logout-btn {
-      background: #d81b60;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      background: rgba(248,113,113,0.12);
+      color: #f87171;
+      border: 1px solid rgba(248,113,113,0.25);
+      padding: 9px 14px;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 13px;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      width: 100%;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s;
     }
 
     .logout-btn:hover {
-      background: #ad1457;
+      background: rgba(248,113,113,0.22);
+      border-color: rgba(248,113,113,0.45);
     }
+
   `;
   document.head.appendChild(style);
 })();
@@ -163,6 +191,11 @@ function createAvatarHtml(user, size = 34) {
 /* ===================== NAV STATE ===================== */
 function applyNavState(user) {
   const loginBtnEl = document.querySelector(".login-btn");
+  const logoEl     = document.querySelector(".logo");
+  const isDashboard = document.body.dataset.page === "dashboard";
+
+
+  /* ── Login button / avatar ───────────────────────────────────── */
   if (!loginBtnEl) return;
   const navLinks = document.querySelectorAll(".nav-links a");
 
@@ -177,25 +210,30 @@ function applyNavState(user) {
       link.dataset.guardAttached = "true";
     }
   });
+
   const newBtn = loginBtnEl.cloneNode(false);
-  newBtn.className = loginBtnEl.className;
   loginBtnEl.parentNode.replaceChild(newBtn, loginBtnEl);
 
   if (user) {
-    isLoggedIn = true;
+    isLoggedIn  = true;
     currentUser = user;
 
-    const name = getDisplayName(user);
+    const name  = getDisplayName(user);
     const email = user.email;
+    const dest  = "dashboard.html";
+    const tip   = isDashboard ? "Account & Logout" : "Open Dashboard";
 
-    newBtn.href = "#";
+    // Strip the gradient-pill styling — avatar is its own element
+    newBtn.removeAttribute("href");
+    newBtn.style.cssText = "background:none;padding:0;box-shadow:none;border:none;display:inline-flex;align-items:center;cursor:pointer;";
+
     newBtn.innerHTML = `
-      <div class="user-menu">
-        <div class="user-trigger">
+      <div class="user-menu" id="avatarMenuWrap">
+        <div class="user-trigger" id="avatarTrigger" title="${tip}">
           ${createAvatarHtml(user)}
         </div>
-
-        <div class="user-dropdown">
+        
+        <div class="user-dropdown" id="userDropdown">
           <div class="dropdown-head">
             <div class="dropdown-avatar" style="background:${pickColorFromString(name)}">
               ${name[0].toUpperCase()}
@@ -205,46 +243,53 @@ function applyNavState(user) {
               <div class="dropdown-email">${email}</div>
             </div>
           </div>
-
           <div class="dropdown-actions">
-            <button class="logout-btn">Logout</button>
+            <button class="logout-btn" id="avatarLogoutBtn">🚪 Logout</button>
           </div>
         </div>
       </div>
     `;
 
-    const trigger = newBtn.querySelector(".user-trigger");
-    const dropdown = newBtn.querySelector(".user-dropdown");
+    const trigger  = newBtn.querySelector("#avatarTrigger");
+    const dropdown = newBtn.querySelector("#userDropdown");
+    const logoutBtn = newBtn.querySelector("#avatarLogoutBtn");
 
-    // LEFT CLICK → DASHBOARD
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
-      window.location.href = "dashboard.html";
-    });
-
-    // RIGHT CLICK → DROPDOWN
-    trigger.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      dropdown.style.display =
-        dropdown.style.display === "block" ? "none" : "block";
-    });
-
-    // LOGOUT
-    dropdown
-      .querySelector(".logout-btn")
-      .addEventListener("click", async () => {
-        await supabase.auth.signOut();
-        window.location.href = "index.html";
-      });
-
-    // CLOSE DROPDOWN ON OUTSIDE CLICK
-    document.addEventListener("click", (e) => {
-      if (!newBtn.contains(e.target)) {
-        dropdown.style.display = "none";
+      e.stopPropagation();
+      if (isDashboard) {
+        dropdown.classList.toggle("open");
+      } else {
+        window.location.href = dest;
       }
     });
+
+    // Logout
+    logoutBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      logoutBtn.textContent = "Signing out…";
+      logoutBtn.disabled = true;
+      await supabase.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    // Close on outside click
+    dropdown.addEventListener("click", (e) => e.stopPropagation());
+    
+    // Deduplicate close listener across multiple applies
+    if (window._tl_closeAvatarDropdown) {
+      document.removeEventListener("click", window._tl_closeAvatarDropdown);
+    }
+    window._tl_closeAvatarDropdown = (e) => {
+      // Don't close if clicking trigger itself
+      if (!newBtn.contains(e.target)) {
+        dropdown.classList.remove("open");
+      }
+    };
+    document.addEventListener("click", window._tl_closeAvatarDropdown);
+
   } else {
-    isLoggedIn = false;
+    isLoggedIn  = false;
     currentUser = null;
     newBtn.textContent = "Login";
     newBtn.href = "login.html";

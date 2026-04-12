@@ -1,32 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register | The Urban Planting</title>
-  <link rel="stylesheet" href="./css/logreg.css">
-</head>
-<body class="register-bg">
-  <div class="form-container">
-    <h2>Register</h2>
-    <form>
-      <label for="name">Full Name</label>
-      <input type="text" id="name" placeholder="Enter your full name" required>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create your TravelLog account and start journaling your adventures." />
+    <title>Register | TravelLog</title>
+    <link rel="stylesheet" href="./css/logreg.css" />
+  </head>
+  <body class="auth-bg">
 
-      <label for="email">Email ID</label>
-      <input type="email" id="email" placeholder="Enter your email" required>
+    <!-- Back to home -->
+    <a href="index.html" class="back-home">← TravelLog</a>
 
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter a strong password" required>
+    <div class="auth-card">
 
-      <label for="confirmPassword">Confirm Password</label>
-      <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+      <!-- Logo -->
+      <div class="auth-logo">✈ TRAVELLOG</div>
 
-      <button type="submit" class="btn">Register</button>
-    </form>
-    <hr>
-    <p class="note">Already have an account? <a href="login.html">Login here</a></p>
-  </div>
-  <script type="module" src="./js/register.js"></script>
-</body>
+      <!-- Title -->
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Start your travel journal today — it's free</p>
+
+      <!-- Form -->
+      <form id="registerForm" autocomplete="off" novalidate>
+
+        <div class="field-group">
+          <label for="name">Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="name" placeholder="Your full name" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" placeholder="At least 8 characters" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">✅</span>
+            <input type="password" id="confirmPassword" placeholder="Re-enter your password" required />
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn" id="registerBtn">
+          <span class="btn-text">Create Account →</span>
+          <span class="btn-spinner" style="display:none">⏳</span>
+        </button>
+
+        <div id="authError" class="auth-error" style="display:none"></div>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </form>
+    </div>
+
+    <script type="module" src="./js/register.js"></script>
+  </body>
 </html>

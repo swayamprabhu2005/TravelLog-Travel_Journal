@@ -1,4 +1,5 @@
 import { supabase, createAvatarHtml } from "./auth.js";
+import { showCreateRoomModal, showConfirmModal } from "./modal.js";
 
 const socket = io("http://localhost:5000");
 
@@ -19,26 +20,37 @@ init();
 
 /* ================= ROOM LIST ================= */
 socket.on("roomList", (rooms) => {
-  const list = document.getElementById("roomList");
-  list.innerHTML = "";
-  rooms.forEach(room => {
-    const li = document.createElement("li");
-    li.innerHTML = `
-      <strong>${room.name}</strong>
-      <button onclick="requestJoin('${room.name}')">Join</button>
+  const grid = document.getElementById("roomList");
+  grid.innerHTML = "";
+
+  const emptyState = document.getElementById("emptyState");
+
+  if (rooms.length === 0) {
+    if (emptyState) grid.appendChild(emptyState);
+    return;
+  }
+
+  rooms.forEach((room, idx) => {
+    const card = document.createElement("div");
+    card.className = "room-card";
+    card.innerHTML = `
+      <div class="room-card-info">
+        <span class="room-card-name">💬 ${room.name}</span>
+        <span class="room-card-meta">Room #${idx + 1} · Public</span>
+      </div>
+      <button class="room-join-btn" onclick="requestJoin('${room.name}')">Join →</button>
     `;
-    list.appendChild(li);
+    grid.appendChild(card);
   });
 });
 
 /* ================= CREATE ROOM ================= */
 window.createRoom = () => {
-  const name = prompt("Room name:");
-  if (!name) return;
-
-  socket.emit("createRoom", {
-    roomName: name,
-    userId: currentUser.id
+  showCreateRoomModal((name) => {
+    socket.emit("createRoom", {
+      roomName: name,
+      userId: currentUser.id
+    });
   });
 };
 
@@ -52,9 +64,13 @@ window.requestJoin = (roomName) => {
 
 /* ================= JOIN REQUEST ================= */
 socket.on("joinRequest", ({ roomName, requesterId }) => {
-  if (confirm(`Someone wants to join "${roomName}". Allow?`)) {
-    socket.emit("approveJoin", { roomName, requesterId });
-  }
+  showConfirmModal(
+    `Someone wants to join <strong>"${roomName}"</strong>. Do you want to allow them in?`,
+    "🚪",
+    () => {
+      socket.emit("approveJoin", { roomName, requesterId });
+    }
+  );
 });
 
 /* ================= ROOM JOINED ================= */
@@ -78,12 +94,20 @@ window.sendMessage = () => {
   socket.emit("roomMessage", {
     room: currentRoom,
     senderId: currentUser.id,
-    senderName: currentUser.email.split("@")[0], // 👈 KEY FIX
+    senderName: currentUser.email.split("@")[0],
     message: input.value
   });
 
   input.value = "";
 };
+
+/* ─── Send on Enter key ─── */
+document.getElementById("messageInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    window.sendMessage();
+  }
+});
 
 /* ================= RECEIVE MESSAGE ================= */
 socket.on("roomMessage", (msg) => {
@@ -95,14 +119,13 @@ socket.on("roomMessage", (msg) => {
 /* ================= RENDER MESSAGE ================= */
 function renderMessage(msg) {
   const box = document.getElementById("messages");
-  const isSelf = msg.senderId === currentUser.id;
+  const isSelf = msg.senderId === currentUser?.id;
 
   const wrapper = document.createElement("div");
   wrapper.className = `message ${isSelf ? "self" : "other"}`;
 
   const avatar = document.createElement("div");
   avatar.className = "avatar";
-
   avatar.innerHTML = createAvatarHtml(
     { email: msg.senderName + "@chat.app" },
     32
@@ -126,6 +149,7 @@ function renderMessage(msg) {
 
 /* ================= VIEW CONTROL ================= */
 function enterRoom() {
+  document.getElementById("chatRoomName").textContent = currentRoom;
   document.getElementById("roomView").style.display = "none";
   document.getElementById("chatView").style.display = "block";
 }
@@ -133,4 +157,5 @@ function enterRoom() {
 window.exitRoom = () => {
   document.getElementById("chatView").style.display = "none";
   document.getElementById("roomView").style.display = "block";
+  currentRoom = null;
 };

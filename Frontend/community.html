@@ -1,36 +1,83 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>TravelLog Community</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TravelLog Community – Join chat rooms, share travel stories and connect with fellow explorers." />
+    <title>Community Chat | TravelLog</title>
     <link rel="stylesheet" href="./css/community.css" />
   </head>
   <body>
-    <h2>🌍 TravelLog Community Chat</h2>
 
-    <!-- ROOM VIEW -->
-    <div id="roomView">
-      <button onclick="createRoom()">➕ Create Room</button>
+    <!-- ═══════ NAVBAR ═══════ -->
+    <header>
+      <nav class="navbar">
+        <div class="logo"><a href="index.html" class="gradient-logo">✈ TRAVELLOG</a></div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+        </ul>
+        <a href="login.html" class="login-btn">Login</a>
+      </nav>
+    </header>
 
-      <div class="room-list">
-        <h4>Available Rooms</h4>
-        <ul id="roomList"></ul>
+    <!-- ═══════ ROOM VIEW ═══════ -->
+    <div id="roomView" class="page-wrapper">
+
+      <!-- Page header -->
+      <div class="page-header">
+        <h1>🌍 Community Chat</h1>
+        <p>Connect with fellow travellers. Join a room or create your own.</p>
       </div>
+
+      <!-- Create room -->
+      <button class="create-room-btn" onclick="createRoom()">
+        ➕ Create New Room
+      </button>
+
+      <!-- Room grid -->
+      <div class="room-grid" id="roomList">
+        <!-- Empty state shown until rooms load -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🗺️</div>
+          <h3>No rooms yet</h3>
+          <p>Be the first to create a travel chat room!</p>
+        </div>
+      </div>
+
     </div>
 
-    <!-- CHAT VIEW -->
-    <div id="chatView" style="display: none">
-      <button class="back-btn" onclick="exitRoom()">← Back</button>
+    <!-- ═══════ CHAT VIEW ═══════ -->
+    <div id="chatView" style="display:none" class="chat-wrapper">
 
+      <!-- Chat header -->
+      <div class="chat-header">
+        <button class="back-btn" onclick="exitRoom()">← Back</button>
+        <div class="chat-room-info">
+          <span class="room-dot"></span>
+          <span id="chatRoomName" class="room-name">Room</span>
+          <span class="room-live-badge">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Messages -->
       <div id="messages"></div>
 
+      <!-- Input bar -->
       <div class="input-bar">
-        <input id="messageInput" placeholder="Type message..." />
-        <button onclick="sendMessage()">Send</button>
+        <input id="messageInput" placeholder="Type your message…" autocomplete="off" />
+        <button onclick="sendMessage()">Send ➤</button>
       </div>
+
     </div>
 
+    <!-- Scripts -->
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
-    <script type="module" src="./js/auth.js"></script>
-    <script type="module" src="./js/community.js"></script>
+    <script type="module">
+      // auth.js provides supabase client globally via window; import first
+      import "./js/auth.js";
+      import "./js/community.js";
+    </script>
   </body>
 </html>
