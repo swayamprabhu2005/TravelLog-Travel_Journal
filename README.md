@@ -1,4 +1,4 @@
-# ✈ TRAVELLOG
+# TRAVELLOG
 
 **TravelLog** is a modern, responsive web application for passionate travelers to meticulously document their journeys, share experiences with a community, and visualize their travel history through beautiful, interactive features.
 
@@ -27,7 +27,7 @@ The application boasts a premium dark-themed UI featuring modern glassmorphism a
 - **MongoDB**: Used for persistent storage of journal data, locations, and application statistics.
 - **Dotenv**: Environment variable management for managing backend secrets and database connection URIs.
 
-## 🚀 How to Run Locally
+## How to Run Locally
 
 ### Prerequisites
 
@@ -61,11 +61,8 @@ python -m http.server 8000
 
 Open `http://localhost:8000` (or your respective port) in your browser.
 
-## 🎨 Architecture & Styling Notes
+## Architecture & Styling Notes
 
 - **`auth.js`**: Centrally handles all Supabase logic, dynamically swapping out Login buttons for user avatars, and controlling user navigation logic seamlessly.
 - **`dashboard.css`**: Features complex CSS for the interactive GitHub-style calendar and mind map component using raw UI tokens.
 
-## 📄 License
-
-This project is for personal tracking and community sharing.
