@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Create and save your travel journal on TravelLog. Document your route, tips, budget and memories." />
-    <title>Create Journal | TravelLog</title>
+    <meta name="description" content="Create, save and browse your travel journals on TravelLog. Document your route, tips, budget and memories." />
+    <title>Journals | TravelLog</title>
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -32,8 +32,8 @@
 
       <!-- Page Title -->
       <div class="page-header">
-        <h1>✍️ Create Travel Journal</h1>
-        <p>Document your adventure — routes, stories, tips and memories.</p>
+        <h1>✍️ Travel Journals Dashboard</h1>
+        <p>Document your adventures or relive past travels through memory archives.</p>
         <!-- Logged-in user email display -->
         <div class="user-email-badge" id="userEmailBadge" style="display:none">
           <span class="badge-dot"></span>
@@ -43,170 +43,281 @@
 
       <!-- Auth guard notice (shown when not logged in) -->
       <div class="auth-notice" id="authNotice" style="display:none">
-        <span>🔒 You must be <a href="login.html">logged in</a> to save a journal.</span>
+        <span>🔒 You must be <a href="login.html">logged in</a> to save and browse travel journals.</span>
       </div>
 
-      <!-- ═══════ JOURNAL FORM ═══════ -->
-      <form id="journalForm" class="journal-form">
+      <!-- Tabs Navigation Bar -->
+      <div class="tabs-container">
+        <button class="tab-btn active" id="tabWriteBtn">✍️ Write Journal</button>
+        <button class="tab-btn" id="tabArchiveBtn">📖 Journal Archives</button>
+      </div>
 
-        <!-- ── Row 1: Title + Date ── -->
-        <div class="form-card full-width">
-          <div class="top-row">
-            <div class="input-group">
-              <label for="title">🗒️ Trip Title</label>
-              <input type="text" id="title" name="title" placeholder="e.g. Backpacking through Himachal" required />
+      <!-- ═══════ TAB 1: WRITE JOURNAL PANEL ═══════ -->
+      <div class="tab-pane active" id="paneWrite">
+        <form id="journalForm" class="journal-form">
+
+          <!-- ── Row 1: Title + Date ── -->
+          <div class="form-card full-width">
+            <div class="top-row">
+              <div class="input-group">
+                <label for="title">🗒️ Trip Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Backpacking through Himachal" required />
+              </div>
+              <div class="input-group">
+                <label for="date">📅 Date</label>
+                <input type="date" id="date" name="date" required />
+              </div>
             </div>
-            <div class="input-group">
-              <label for="date">📅 Date</label>
-              <input type="date" id="date" name="date" required />
+          </div>
+
+          <!-- ── 2-column grid cards ── -->
+          <div class="cards-grid">
+
+            <div class="form-card">
+              <h3><span class="card-icon">📖</span> Narrative</h3>
+              <textarea id="narrative" name="narrative" placeholder="Tell your story…" rows="5"></textarea>
+              <label class="file-upload-label">
+                <span>📷 Upload narrative photos</span>
+                <input type="file" id="narrativeImages" name="narrativeImages" multiple accept="image/*" />
+              </label>
             </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🚌</span> Transportation Tips</h3>
+              <textarea id="transport" name="transport" placeholder="How did you get around?" rows="5"></textarea>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🏨</span> Hotels & Restaurants</h3>
+              <textarea id="restaurants" name="restaurants" placeholder="Best stays and eats…" rows="5"></textarea>
+              <label class="file-upload-label">
+                <span>🍽️ Upload hotel/food photos</span>
+                <input type="file" id="hotelImages" name="hotelImages" multiple accept="image/*" />
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">💰</span> Budget Breakdown</h3>
+              <textarea id="budget" name="budget" placeholder="Approximate costs and tips…" rows="5"></textarea>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🛡️</span> Safety & Warnings</h3>
+              <textarea id="safety" name="safety" placeholder="Safety advice for travellers…" rows="5"></textarea>
+              <label class="file-upload-label">
+                <span>📎 Upload safety-related photos</span>
+                <input type="file" id="safetyImages" name="safetyImages" multiple accept="image/*" />
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🎭</span> Customs & Culture</h3>
+              <textarea id="customs" name="customs" placeholder="Cultural insights and etiquette…" rows="5"></textarea>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🎒</span> Packing List</h3>
+              <textarea id="packing" name="packing" placeholder="What to pack and what to leave home…" rows="5"></textarea>
+            </div>
+
+            <div class="form-card">
+              <h3><span class="card-icon">🏷️</span> Travel Tags <small>(comma-separated)</small></h3>
+              <input type="text" id="tags" name="tags" placeholder="e.g. mountains, hiking, adventure, roadtrip" style="width:100%; padding:12px 16px; border-radius:12px; border:1.5px solid var(--border); background:var(--input-bg); color:var(--text); font-family:'Poppins',sans-serif; font-size:14px; outline:none; transition:border-color 0.25s,box-shadow 0.25s;" />
+            </div>
+
+            <div class="form-card full-width">
+              <h3><span class="card-icon">🖼️</span> Gallery Photos</h3>
+              <label class="file-upload-label file-upload-large">
+                <span>📁 Upload general trip photos</span>
+                <small>Drag & drop or click to browse</small>
+                <input type="file" id="images" name="images" multiple accept="image/*" />
+              </label>
+            </div>
+
+          </div><!-- /cards-grid -->
+
+          <!-- ── MAP SECTION ── -->
+          <div class="form-card full-width map-form-card">
+
+            <div class="map-section-header">
+              <h3><span class="card-icon">🗺️</span> Travel Path</h3>
+              <p class="map-hint">Click anywhere on the map to add waypoints and build your chronological travel route.</p>
+            </div>
+
+            <!-- Place search -->
+            <div class="search-row">
+              <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="placeSearch" placeholder="Search a place (e.g. Goa, Paris, Tokyo)…" />
+              </div>
+              <button type="button" id="searchBtn" class="search-btn">Search</button>
+            </div>
+
+            <!-- Hidden data fields -->
+            <input type="hidden" id="pathData"   name="pathData" />
+            <input type="hidden" id="lat"        name="lat" />
+            <input type="hidden" id="lng"        name="lng" />
+            <input type="hidden" id="userEmail"  name="userEmail" />
+
+            <!-- Map + Side panel -->
+            <div class="map-container">
+
+              <!-- Map canvas -->
+              <div id="journalMap"></div>
+
+              <!-- Controls panel -->
+              <div class="map-panel">
+
+                <!-- Waypoint counter -->
+                <div class="waypoint-counter">
+                  <span class="counter-icon">📌</span>
+                  <div class="counter-info">
+                    <span id="waypointCount" class="counter-num">0</span>
+                    <span class="counter-label">Waypoints</span>
+                  </div>
+                </div>
+
+                <div class="panel-divider"></div>
+
+                <!-- Manual coords -->
+                <div class="panel-field">
+                  <label>Latitude</label>
+                  <input type="number" id="latInput" step="any" placeholder="e.g. 15.2993" />
+                </div>
+                <div class="panel-field">
+                  <label>Longitude</label>
+                  <input type="number" id="lngInput" step="any" placeholder="e.g. 74.124" />
+                </div>
+
+                <button type="button" id="goToCoords" class="btn-go">➕ Add Point</button>
+
+                <div class="panel-divider"></div>
+
+                <!-- Path controls -->
+                <button type="button" id="undoPoint"  class="btn-undo">↩ Undo Last</button>
+                <button type="button" id="resetPath"  class="btn-reset">🗑 Clear All</button>
+
+                <!-- Legend -->
+                <div class="map-legend">
+                  <div class="legend-item"><span class="legend-dot start"></span>Start</div>
+                  <div class="legend-item"><span class="legend-dot mid"></span>Stop</div>
+                  <div class="legend-item"><span class="legend-dot end"></span>End</div>
+                </div>
+
+              </div><!-- /map-panel -->
+            </div><!-- /map-container -->
+
+          </div><!-- /map-form-card -->
+
+          <!-- ── SUBMIT ── -->
+          <div class="submit-row">
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span class="btn-text">💾 Save Journal</span>
+              <span class="btn-spinner" style="display:none">⏳ Saving…</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ═══════ TAB 2: ARCHIVES PANEL (DYNAMICALLY FETCHED) ═══════ -->
+      <div class="tab-pane" id="paneArchive" style="display:none">
+        <!-- Interactive search + filters bar -->
+        <div class="archive-controls">
+          <div class="archive-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="archiveSearch" placeholder="Search archive (e.g. Goa, hotels, narrative)..." />
+          </div>
+          
+          <div class="archive-filters">
+            <button class="filter-chip active" data-tag="">All Trips</button>
+            <button class="filter-chip" data-tag="beach">🏖️ Beach</button>
+            <button class="filter-chip" data-tag="mountains">🏔️ Mountains</button>
+            <button class="filter-chip" data-tag="city">🏙️ Cities</button>
+            <button class="filter-chip" data-tag="europe">🗼 Europe</button>
+            <button class="filter-chip" data-tag="adventure">🧗 Adventure</button>
+            <button class="filter-chip" id="btnFilterFavorites">⭐ Bookmarked</button>
           </div>
         </div>
 
-        <!-- ── 2-column grid cards ── -->
-        <div class="cards-grid">
+        <!-- dynamic archives grid -->
+        <div class="archive-grid" id="archiveGrid">
+          <div class="archive-loading">⏳ Loading your travel memories...</div>
+        </div>
+      </div>
 
-          <div class="form-card">
-            <h3><span class="card-icon">📖</span> Narrative</h3>
-            <textarea id="narrative" name="narrative" placeholder="Tell your story…" rows="5"></textarea>
-            <label class="file-upload-label">
-              <span>📷 Upload narrative photos</span>
-              <input type="file" id="narrativeImages" name="narrativeImages" multiple accept="image/*" />
-            </label>
-          </div>
+    </main>
 
-          <div class="form-card">
-            <h3><span class="card-icon">🚌</span> Transportation Tips</h3>
-            <textarea id="transport" name="transport" placeholder="How did you get around?" rows="5"></textarea>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">🏨</span> Hotels & Restaurants</h3>
-            <textarea id="restaurants" name="restaurants" placeholder="Best stays and eats…" rows="5"></textarea>
-            <label class="file-upload-label">
-              <span>🍽️ Upload hotel/food photos</span>
-              <input type="file" id="hotelImages" name="hotelImages" multiple accept="image/*" />
-            </label>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">💰</span> Budget Breakdown</h3>
-            <textarea id="budget" name="budget" placeholder="Approximate costs and tips…" rows="5"></textarea>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">🛡️</span> Safety Tips</h3>
-            <textarea id="safety" name="safety" placeholder="Safety advice for travellers…" rows="5"></textarea>
-            <label class="file-upload-label">
-              <span>📎 Upload safety-related photos</span>
-              <input type="file" id="safetyImages" name="safetyImages" multiple accept="image/*" />
-            </label>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">🎭</span> Customs & Culture</h3>
-            <textarea id="customs" name="customs" placeholder="Cultural insights and etiquette…" rows="5"></textarea>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">🎒</span> Packing List</h3>
-            <textarea id="packing" name="packing" placeholder="What to pack and what to leave home…" rows="5"></textarea>
-          </div>
-
-          <div class="form-card">
-            <h3><span class="card-icon">🖼️</span> Gallery Photos</h3>
-            <label class="file-upload-label file-upload-large">
-              <span>📁 Upload trip photos</span>
-              <small>Drag & drop or click to browse</small>
-              <input type="file" id="images" name="images" multiple accept="image/*" />
-            </label>
-          </div>
-
-        </div><!-- /cards-grid -->
-
-        <!-- ── MAP SECTION ── -->
-        <div class="form-card full-width map-form-card">
-
-          <div class="map-section-header">
-            <h3><span class="card-icon">🗺️</span> Travel Path</h3>
-            <p class="map-hint">Click anywhere on the map to add waypoints and build your travel route.</p>
-          </div>
-
-          <!-- Place search -->
-          <div class="search-row">
-            <div class="search-wrap">
-              <span class="search-icon">🔍</span>
-              <input type="text" id="placeSearch" placeholder="Search a place (e.g. Goa, Paris, Tokyo)…" />
+    <!-- ═══════ DYNAMIC JOURNAL VIEWER MODAL ═══════ -->
+    <div id="journalViewerModal" class="viewer-modal" style="display:none">
+      <div class="viewer-backdrop">
+        <div class="viewer-card">
+          <div class="viewer-header">
+            <div class="viewer-title-group">
+              <span class="viewer-badge-date" id="viewDate">📅 date</span>
+              <h2 id="viewTitle">Trip Title</h2>
+              <div id="viewTags" class="viewer-tags-list"></div>
             </div>
-            <button type="button" id="searchBtn" class="search-btn">Search</button>
+            <div class="viewer-action-group">
+              <button id="btnViewFavorite" class="btn-fav">⭐ Bookmark</button>
+              <button class="viewer-close" id="viewerCloseBtn">✕</button>
+            </div>
           </div>
 
-          <!-- Hidden data fields -->
-          <input type="hidden" id="pathData"   name="pathData" />
-          <input type="hidden" id="lat"        name="lat" />
-          <input type="hidden" id="lng"        name="lng" />
-          <input type="hidden" id="userEmail"  name="userEmail" />
+          <div class="viewer-content-grid">
+            <!-- Left Pane: Map and Tips Accordion -->
+            <div class="viewer-left">
+              <!-- Read-only path map -->
+              <div class="viewer-map-card">
+                <h4>🗺️ Chronological Travel Route</h4>
+                <div id="viewerMap"></div>
+              </div>
 
-          <!-- Map + Side panel -->
-          <div class="map-container">
-
-            <!-- Map canvas -->
-            <div id="journalMap"></div>
-
-            <!-- Controls panel -->
-            <div class="map-panel">
-
-              <!-- Waypoint counter -->
-              <div class="waypoint-counter">
-                <span class="counter-icon">📌</span>
-                <div class="counter-info">
-                  <span id="waypointCount" class="counter-num">0</span>
-                  <span class="counter-label">Waypoints</span>
+              <!-- Accordion widgets for all metadata tips -->
+              <div class="accordion-container">
+                <div class="accordion-item">
+                  <button class="accordion-trigger">🚌 Transportation & Getting Around</button>
+                  <div class="accordion-content" id="viewTransport"></div>
+                </div>
+                <div class="accordion-item">
+                  <button class="accordion-trigger">🏨 Stays & Culinary Review</button>
+                  <div class="accordion-content" id="viewRestaurants"></div>
+                </div>
+                <div class="accordion-item">
+                  <button class="accordion-trigger">💰 Costs & Budgeting Tips</button>
+                  <div class="accordion-content" id="viewBudget"></div>
+                </div>
+                <div class="accordion-item">
+                  <button class="accordion-trigger">🎒 Packing Checklist</button>
+                  <div class="accordion-content" id="viewPacking"></div>
+                </div>
+                <div class="accordion-item">
+                  <button class="accordion-trigger">🛡️ Safety & Warnings</button>
+                  <div class="accordion-content" id="viewSafety"></div>
+                </div>
+                <div class="accordion-item">
+                  <button class="accordion-trigger">🎭 Cultural Customs & Language</button>
+                  <div class="accordion-content" id="viewCustoms"></div>
                 </div>
               </div>
+            </div>
 
-              <div class="panel-divider"></div>
-
-              <!-- Manual coords -->
-              <div class="panel-field">
-                <label>Latitude</label>
-                <input type="number" id="latInput" step="any" placeholder="e.g. 15.2993" />
-              </div>
-              <div class="panel-field">
-                <label>Longitude</label>
-                <input type="number" id="lngInput" step="any" placeholder="e.g. 74.124" />
+            <!-- Right Pane: Narrative and Image Galleries -->
+            <div class="viewer-right">
+              <div class="viewer-narrative-card">
+                <h4>📖 Narrative Story</h4>
+                <p id="viewNarrative" class="view-narrative-text"></p>
               </div>
 
-              <button type="button" id="goToCoords" class="btn-go">➕ Add Point</button>
-
-              <div class="panel-divider"></div>
-
-              <!-- Path controls -->
-              <button type="button" id="undoPoint"  class="btn-undo">↩ Undo Last</button>
-              <button type="button" id="resetPath"  class="btn-reset">🗑 Clear All</button>
-
-              <!-- Legend -->
-              <div class="map-legend">
-                <div class="legend-item"><span class="legend-dot start"></span>Start</div>
-                <div class="legend-item"><span class="legend-dot mid"></span>Stop</div>
-                <div class="legend-item"><span class="legend-dot end"></span>End</div>
+              <!-- Photo Galleries -->
+              <div class="viewer-galleries" id="viewerGalleries">
+                <!-- dynamically loaded carousels -->
               </div>
-
-            </div><!-- /map-panel -->
-          </div><!-- /map-container -->
-
-        </div><!-- /map-form-card -->
-
-        <!-- ── SUBMIT ── -->
-        <div class="submit-row">
-          <button type="submit" class="submit-btn" id="submitBtn">
-            <span class="btn-text">💾 Save Journal</span>
-            <span class="btn-spinner" style="display:none">⏳ Saving…</span>
-          </button>
+            </div>
+          </div>
         </div>
-
-      </form>
-    </main>
+      </div>
+    </div>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

@@ -71,12 +71,27 @@ async function init() {
 /* ═══════════════════════════════════════════════════════════
    FETCH JOURNALS
    ═══════════════════════════════════════════════════════════ */
-async function fetchJournals(userId) {
+async function fetchJournals() {
   try {
-    const res = await fetch(`${API_BASE}/journals?userId=${userId}`);
-    if (!res.ok) return [];
+    const { data: sessionData } = await supabase.auth.getSession();
+    const token = sessionData?.session?.access_token;
+    if (!token) {
+      console.warn("fetchJournals: No auth session token found.");
+      return [];
+    }
+
+    const res = await fetch(`${API_BASE}/journals`, {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    });
+    if (!res.ok) {
+      console.error(`fetchJournals failed with status: ${res.status}`);
+      return [];
+    }
     return await res.json();
-  } catch {
+  } catch (err) {
+    console.error("fetchJournals error:", err);
     return [];
   }
 }

@@ -9,18 +9,41 @@ let currentRoom = null;
 /* ================= INIT ================= */
 async function init() {
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) return;
+  if (error || !data.user) {
+    console.warn("User not authenticated. Redirecting to login.");
+    window.location.href = "login.html";
+    return;
+  }
 
   currentUser = data.user;
 
   socket.emit("registerUser", currentUser.id);
   socket.emit("getAllRooms");
 }
+
 init();
+
+/* ================= SOCKET CONNECT / RECONNECT ================= */
+socket.on("connect", () => {
+  console.info("Websocket connected to backend.");
+  if (currentUser) {
+    socket.emit("registerUser", currentUser.id);
+    if (currentRoom) {
+      // Safely rejoin current room with history load on reconnect
+      socket.emit("requestJoin", {
+        roomName: currentRoom,
+        userId: currentUser.id
+      });
+    } else {
+      socket.emit("getAllRooms");
+    }
+  }
+});
 
 /* ================= ROOM LIST ================= */
 socket.on("roomList", (rooms) => {
   const grid = document.getElementById("roomList");
+  if (!grid) return;
   grid.innerHTML = "";
 
   const emptyState = document.getElementById("emptyState");
@@ -44,8 +67,15 @@ socket.on("roomList", (rooms) => {
   });
 });
 
+/* ================= DYNAMIC ROOM CREATED UPDATE ================= */
+socket.on("roomCreated", () => {
+  console.info("New room created somewhere. Refreshing room grid.");
+  socket.emit("getAllRooms");
+});
+
 /* ================= CREATE ROOM ================= */
 window.createRoom = () => {
+  if (!currentUser) return;
   showCreateRoomModal((name) => {
     socket.emit("createRoom", {
       roomName: name,
@@ -56,6 +86,7 @@ window.createRoom = () => {
 
 /* ================= REQUEST JOIN ================= */
 window.requestJoin = (roomName) => {
+  if (!currentUser) return;
   socket.emit("requestJoin", {
     roomName,
     userId: currentUser.id
@@ -82,6 +113,7 @@ socket.on("roomJoined", (roomName) => {
 /* ================= LOAD MESSAGES ================= */
 socket.on("loadMessages", (messages) => {
   const box = document.getElementById("messages");
+  if (!box) return;
   box.innerHTML = "";
   messages.forEach(renderMessage);
 });
@@ -89,7 +121,7 @@ socket.on("loadMessages", (messages) => {
 /* ================= SEND MESSAGE ================= */
 window.sendMessage = () => {
   const input = document.getElementById("messageInput");
-  if (!input.value.trim()) return;
+  if (!input || !input.value.trim() || !currentUser || !currentRoom) return;
 
   socket.emit("roomMessage", {
     room: currentRoom,
@@ -119,6 +151,7 @@ socket.on("roomMessage", (msg) => {
 /* ================= RENDER MESSAGE ================= */
 function renderMessage(msg) {
   const box = document.getElementById("messages");
+  if (!box) return;
   const isSelf = msg.senderId === currentUser?.id;
 
   const wrapper = document.createElement("div");
@@ -149,13 +182,23 @@ function renderMessage(msg) {
 
 /* ================= VIEW CONTROL ================= */
 function enterRoom() {
-  document.getElementById("chatRoomName").textContent = currentRoom;
-  document.getElementById("roomView").style.display = "none";
-  document.getElementById("chatView").style.display = "block";
+  const title = document.getElementById("chatRoomName");
+  if (title) title.textContent = currentRoom;
+  
+  const roomView = document.getElementById("roomView");
+  const chatView = document.getElementById("chatView");
+  if (roomView) roomView.style.display = "none";
+  if (chatView) chatView.style.display = "block";
 }
 
 window.exitRoom = () => {
-  document.getElementById("chatView").style.display = "none";
-  document.getElementById("roomView").style.display = "block";
+  if (currentRoom) {
+    // Notify socket server of leaving so socket can clean up
+    socket.emit("leaveRoom", { roomName: currentRoom });
+  }
+  const roomView = document.getElementById("roomView");
+  const chatView = document.getElementById("chatView");
+  if (chatView) chatView.style.display = "none";
+  if (roomView) roomView.style.display = "block";
   currentRoom = null;
 };

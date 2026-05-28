@@ -10,6 +10,8 @@ const { Server } = require("socket.io");
 const userRoutes = require("./routes/user.routes");
 const imageRoutes = require("./routes/imageRoutes");
 const journalRoutes = require("./routes/journalRoutes");
+const aiRoutes = require("./routes/aiRoutes");
+const aiReconstructRoutes = require("./routes/aiReconstruction");
 const chatSocket = require("./socket/chat.socket");
 
 const app = express();
@@ -26,11 +28,18 @@ const io = new Server(server, {
 /* ---------------- MIDDLEWARE ---------------- */
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+/* Serve uploaded images as static files */
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 
 /* ---------------- API ROUTES ---------------- */
 app.use("/api/users", userRoutes);
 app.use("/images", imageRoutes);
 app.use("/api/journals", journalRoutes);
+app.use("/api/ai", aiRoutes);
+app.use("/api/ai-reconstruct", aiReconstructRoutes);
 
 /* ---------------- SOCKET HANDLERS ---------------- */
 chatSocket(io);

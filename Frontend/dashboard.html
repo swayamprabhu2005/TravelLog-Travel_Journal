@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="./css/index.css" />
     <link rel="stylesheet" href="./css/dashboard.css" />
+    <link rel="stylesheet" href="./css/aiReconstruction.css" />
   </head>
   <body data-page="dashboard">
 
@@ -104,6 +105,118 @@
           <div class="mindmap-container">
             <canvas id="mindMapCanvas"></canvas>
           </div>
+        </div>
+
+        <!-- ── AI TRAVEL MEMORY RECONSTRUCTION SYSTEM ──────────────── -->
+        <div class="dash-card glass-card ai-reconstruct-card">
+          <div class="ai-header-banner">
+            <img src="./AI Travel Memory Reconstruction System logo.png" alt="AI Travel Memory Reconstruction Logo" class="ai-logo-img" />
+            <div class="ai-header-text">
+              <h2 class="dash-card-title">AI Memory Reconstruction System</h2>
+              <p class="dash-card-sub">Cooperative Multi-Agent pipeline synthesizing your photos, coordinates, and blogs into reflective stories.</p>
+            </div>
+          </div>
+
+          <div class="ai-controls-panel">
+            <div class="ai-field-group">
+              <label for="aiStoryMode">🎭 Story Mode</label>
+              <select id="aiStoryMode" class="ai-select">
+                <option value="Cinematic" selected>🌟 Cinematic Story</option>
+                <option value="Reflective Memoir">📖 Reflective Memoir</option>
+                <option value="Documentary">🎥 Documentary Log</option>
+                <option value="Adventure Timeline">🧗 Adventure Timeline</option>
+                <option value="Letter To Future Self">✉️ Letter to Future Self</option>
+              </select>
+            </div>
+            
+            <button id="btnTriggerReconstruction" class="btn-ai-reconstruct">
+              <span class="ai-btn-text">⚡ Reconstruct My Journey Story</span>
+            </button>
+          </div>
+
+          <!-- Loading States Container -->
+          <div id="aiLoadingOverlay" class="ai-loading-overlay" style="display:none">
+            <div class="ai-spinner">⏳</div>
+            <h4 id="aiLoadingStatus">Initiating multi-agent cognitive scan...</h4>
+            <div class="ai-steps-progress">
+              <div class="ai-step-item" id="stepVision">📷 Vision Agent: Scene Interpretation</div>
+              <div class="ai-step-item" id="stepMemory">🧠 Memory Agent: Vector Indexing</div>
+              <div class="ai-step-item" id="stepTimeline">📅 Timeline Agent: Chapter Segmenting</div>
+              <div class="ai-step-item" id="stepEmotion">🛡️ Emotion Agent: Mood Graphing</div>
+              <div class="ai-step-item" id="stepNarrative">✍️ Narrative Agent: Mistral Story Synthesis</div>
+            </div>
+          </div>
+
+          <!-- RECONSTRUCTION CANVAS -->
+          <div id="aiReconstructionCanvas" class="ai-canvas" style="display:none">
+            
+            <!-- 1. The Story Canvas -->
+            <div class="ai-story-box">
+              <div class="ai-story-header">
+                <span class="ai-badge" id="aiActiveMode">Cinematic Mode</span>
+                <h3>📖 The Reconstructed Narrative</h3>
+              </div>
+              <div id="aiStoryContent" class="ai-story-markdown"></div>
+            </div>
+
+            <!-- 2. AI Travel Insights & Personality -->
+            <div class="ai-grid-row">
+              <div class="ai-insight-card">
+                <h4>🧠 Travel Personality Portrait</h4>
+                <div class="ai-personality-badge" id="aiPersonalityName">Reflective Solitude Explorer</div>
+                <div class="ai-traits-list" id="aiPersonalityTraits"></div>
+                <div class="ai-themes-box">
+                  <h5>🌟 Recurrent Semantic Themes</h5>
+                  <ul id="aiThematicInsights" class="ai-insights-list"></ul>
+                </div>
+              </div>
+
+              <div class="ai-insight-card">
+                <h4>🔍 Detected Hidden Memories</h4>
+                <p class="section-hint">Overlooked quiet moments extracted from your logs & vision descriptions.</p>
+                <div id="aiHiddenMemories" class="ai-quotes-container"></div>
+              </div>
+            </div>
+
+            <!-- 3. Visual Timelines -->
+            <div class="ai-timeline-section">
+              <h4>📅 Reconstructed Journey Timeline</h4>
+              
+              <!-- Life Chapters segment boxes -->
+              <div class="chapters-segment-row" id="aiLifeChapters"></div>
+
+              <!-- Waypoints horizontal progression -->
+              <div class="horizontal-timeline-wrap">
+                <h5>📌 Chronological Waypoint Steps</h5>
+                <div class="timeline-horizontal-scroll" id="aiWaypointTimeline"></div>
+              </div>
+
+              <!-- Emotional wave curve -->
+              <div class="emotional-wave-card">
+                <h5>📈 Emotional Journey Wave</h5>
+                <p class="section-hint">Excitement ➔ Curiosity ➔ Reflection ➔ Nostalgia intensity mapping</p>
+                <div class="emotion-wave-container">
+                  <div class="emotion-wave-chart" id="aiEmotionWave">
+                    <!-- Dynamic rendering of emotion waves -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Cross-Journal Memory Linking -->
+            <div class="ai-relations-section">
+              <h4>🔗 Cross-Journal Linked Memories</h4>
+              <p class="section-hint">Automatic connections recognized across different trips/years based on theme similarity.</p>
+              <div class="relations-grid" id="aiLinkedRelations"></div>
+            </div>
+
+          </div><!-- /aiReconstructionCanvas -->
+
+          <div id="aiEmptyCanvas" class="ai-empty-prompt">
+            <span class="empty-icon">🧠</span>
+            <p>Relive your trips dynamically. Click the button above to start the multi-agent travel memory reconstruction pipeline.</p>
+          </div>
+
         </div>
 
         <!-- ── CALENDAR ───────────────────────── -->
@@ -246,5 +359,6 @@
     <!-- ═══════════ SCRIPTS ═══════════ -->
     <script type="module" src="./js/auth.js"></script>
     <script type="module" src="./js/dashboard.js"></script>
+    <script type="module" src="./js/aiReconstruction.js"></script>
   </body>
 </html>
